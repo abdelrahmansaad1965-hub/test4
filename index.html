@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>ABDELRAHMAN SAAD | Digital Business Card</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: radial-gradient(circle at 10% 20%, #0a0a0f 0%, #050507 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+        }
+        body::before {
+            content: '';
+            position: fixed;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(100,108,255,0.08) 1px, transparent 1px);
+            background-size: 40px 40px;
+            animation: moveBackground 60s linear infinite;
+            pointer-events: none;
+        }
+        @keyframes moveBackground {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(-20%, -20%); }
+        }
+        .container {
+            max-width: 500px;
+            width: 100%;
+            background: linear-gradient(135deg, rgba(15,15,25,0.95) 0%, rgba(10,10,18,0.98) 100%);
+            border-radius: 48px;
+            padding: 40px 28px;
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.8), 0 0 0 1px rgba(255,255,255,0.05);
+            text-align: center;
+            transition: transform 0.3s ease-out;
+        }
+        .profile {
+            margin-bottom: 35px;
+        }
+        .avatar {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid rgba(100,108,255,0.6);
+            margin-bottom: 18px;
+            box-shadow: 0 0 25px rgba(100,108,255,0.3);
+            transition: all 0.3s ease;
+        }
+        .avatar:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 35px rgba(100,108,255,0.5);
+        }
+        h1 {
+            font-size: 28px;
+            background: linear-gradient(135deg, #ffffff 0%, #a0a0ff 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+        .bio {
+            color: #8a8aa8;
+            font-size: 14px;
+            background: rgba(100,108,255,0.1);
+            display: inline-block;
+            padding: 6px 16px;
+            border-radius: 40px;
+        }
+        .links {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin-bottom: 25px;
+        }
+        .link-btn {
+            background: linear-gradient(135deg, rgba(20,20,35,0.9) 0%, rgba(15,15,28,0.95) 100%);
+            padding: 16px 20px;
+            border-radius: 60px;
+            text-decoration: none;
+            color: #e0e0ff;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
+            border: 1px solid rgba(100,108,255,0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        .link-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(100,108,255,0.2), transparent);
+            transition: left 0.5s ease;
+        }
+        .link-btn:hover::before {
+            left: 100%;
+        }
+        .link-btn i:first-child {
+            font-size: 24px;
+            width: 32px;
+            text-align: center;
+        }
+        .link-btn span {
+            flex: 1;
+            text-align: left;
+        }
+        .link-btn i:last-child {
+            font-size: 14px;
+            opacity: 0.6;
+        }
+        .link-btn:hover {
+            transform: translateX(8px);
+            border-color: rgba(100,108,255,0.6);
+        }
+        .link-btn:hover i:last-child {
+            opacity: 1;
+            transform: translateX(4px);
+        }
+        .whatsapp:hover { background: linear-gradient(135deg, #075e54 0%, #128c7e 100%); color: white; }
+        .phone:hover { background: linear-gradient(135deg, #0b5e7c 0%, #1e88b0 100%); color: white; }
+        .instagram:hover { background: linear-gradient(135deg, #833ab4 0%, #fd1d1d 50%, #fcb045 100%); color: white; }
+        .facebook:hover { background: linear-gradient(135deg, #0a4b8a 0%, #1877f2 100%); color: white; }
+        .linkedin:hover { background: linear-gradient(135deg, #004182 0%, #0a66c2 100%); color: white; }
+        .email:hover { background: linear-gradient(135deg, #9b2f1f 0%, #ea4335 100%); color: white; }
+        footer {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(100,108,255,0.15);
+            font-size: 12px;
+            color: #5a5a7a;
+        }
+        #footerText {
+            transition: opacity 0.3s ease;
+        }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateX(-50%) translateY(20px); }
+            to { opacity: 1; transform: translateX(-50%) translateY(0); }
+        }
+        @keyframes fadeOut {
+            from { opacity: 1; }
+            to { opacity: 0; }
+        }
+        @media (max-width: 480px) {
+            .container { padding: 30px 20px; }
+            .avatar { width: 90px; height: 90px; }
+            h1 { font-size: 24px; }
+            .link-btn { padding: 14px 18px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="profile">
+            <img src="me.jpg" alt="Abdelrahman Saad" class="avatar" id="avatar">
+            <h1 id="name">ABDELRAHMAN SAAD</h1>
+            <p class="bio">Student & Beginner Coder | SCE AUC</p>
+        </div>
+        <div class="links">
+            <a href="https://wa.me/201040605409" class="link-btn whatsapp" target="_blank">
+                <i class="fab fa-whatsapp"></i>
+                <span>WhatsApp</span>
+                <i class="fas fa-chevron-right"></i>
+            </a>
+            <a href="tel:+201040605409" class="link-btn phone">
+                <i class="fas fa-phone-alt"></i>
+                <span>Call Me</span>
+                <i class="fas fa-chevron-right"></i>
+            </a>
+            <a href="https://www.facebook.com/share/1DCXZX81Ny/" class="link-btn facebook" target="_blank">
+                <i class="fab fa-facebook-f"></i>
+                <span>Facebook</span>
+                <i class="fas fa-chevron-right"></i>
+            </a>
+            <a href="https://www.instagram.com/abdelrahmansaad27" class="link-btn instagram" target="_blank">
+                <i class="fab fa-instagram"></i>
+                <span>Instagram</span>
+                <i class="fas fa-chevron-right"></i>
+            </a>
+            <a href="https://www.linkedin.com/in/عبد-الرحمن-family-2aa552284" class="link-btn linkedin" target="_blank">
+                <i class="fab fa-linkedin-in"></i>
+                <span>LinkedIn</span>
+                <i class="fas fa-chevron-right"></i>
+            </a>
+            <a href="mailto:abdelrahmansaad1965@gmail.com" class="link-btn email">
+                <i class="far fa-envelope"></i>
+                <span>Email</span>
+                <i class="fas fa-chevron-right"></i>
+            </a>
+        </div>
+        <footer>
+            <p id="footerText">Connect with me — Let's build something amazing ✨</p>
+        </footer>
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const nameElement = document.getElementById('name');
+            const originalName = nameElement.textContent;
+            nameElement.textContent = '';
+            let i = 0;
+            function typeName() {
+                if (i < originalName.length) {
+                    nameElement.textContent += originalName.charAt(i);
+                    i++;
+                    setTimeout(typeName, 80);
+                }
+            }
+            typeName();
+            const avatar = document.getElementById('avatar');
+            setInterval(() => {
+                avatar.style.boxShadow = '0 0 30px rgba(100,108,255,0.6)';
+                setTimeout(() => avatar.style.boxShadow = '0 0 20px rgba(100,108,255,0.3)', 500);
+            }, 2000);
+            const buttons = document.querySelectorAll('.link-btn');
+            buttons.forEach(button => {
+                button.addEventListener('click', function() {
+                    this.style.transform = 'scale(0.97)';
+                    setTimeout(() => this.style.transform = '', 150);
+                });
+            });
+            const container = document.querySelector('.container');
+            document.body.addEventListener('mousemove', function(e) {
+                const mouseX = (e.clientX / window.innerWidth - 0.5) * 8;
+                const mouseY = (e.clientY / window.innerHeight - 0.5) * 8;
+                container.style.transform = `perspective(1000px) rotateX(${mouseY}deg) rotateY(${mouseX}deg)`;
+            });
+            document.body.addEventListener('mouseleave', function() {
+                container.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg)';
+            });
+            const footerText = document.getElementById('footerText');
+            const messages = ['✨ Let\'s build something amazing!', '🚀 Available for collaboration', '💻 Code. Create. Innovate.', '🌟 Follow me for more!', '📱 Tap any link to connect'];
+            let msgIndex = 0;
+            setInterval(() => {
+                msgIndex = (msgIndex + 1) % messages.length;
+                footerText.style.opacity = '0';
+                setTimeout(() => {
+                    footerText.textContent = messages[msgIndex];
+                    footerText.style.opacity = '1';
+                }, 300);
+            }, 4000);
+            setTimeout(() => {
+                const toast = document.createElement('div');
+                toast.innerHTML = '👋 Welcome to my digital business card!';
+                toast.style.cssText = 'position:fixed; bottom:20px; left:50%; transform:translateX(-50%); background:linear-gradient(135deg,#646cff,#764ba2); color:white; padding:12px 24px; border-radius:50px; font-size:14px; font-weight:bold; z-index:1000; animation:slideUp 0.5s ease-out; box-shadow:0 5px 20px rgba(0,0,0,0.3);';
+                document.body.appendChild(toast);
+                setTimeout(() => {
+                    toast.style.animation = 'fadeOut 0.5s ease-out';
+                    setTimeout(() => toast.remove(), 500);
+                }, 3000);
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
